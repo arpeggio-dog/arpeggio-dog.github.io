@@ -42,6 +42,9 @@ img, video { max-width: 100%; display: block; }
 img { height: auto; }
 h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 h1, h2, h3 { font-weight: 500; text-wrap: balance; word-break: auto-phrase; }
+/* 日本語の改行を文節の区切りで折り、最終行に1〜2文字だけ残らないようにする */
+p, li, dd, figcaption { line-break: strict; word-break: auto-phrase; text-wrap: pretty; }
+.nb { white-space: nowrap; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button, summary, a { -webkit-tap-highlight-color: transparent; }
