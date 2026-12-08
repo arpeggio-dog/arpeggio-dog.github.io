@@ -783,3 +783,13 @@ header.is-dark:has(nav.open) :focus-visible { outline-color: currentColor; } /* 
   ::view-transition-old(root) { animation-duration: .35s; }
   ::view-transition-new(root) { animation-duration: .55s; }
 }
+
+/* ---------- 2026-12-08 全体見直し ---------- */
+/* 大きく見せる一文：スマホでは決めた位置で改行し、どのブラウザでも画面幅に収める
+   （1文字ずつの演出用に分割された文字列を、Safari等が1行のまま縮められないことがあるため） */
+.sp-br { display: none; }
+.experience-head > p:last-child, .craft-caption > p:last-child { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .sp-br { display: inline; }
+  .experience-head > p:last-child, .craft-caption > p:last-child { flex-basis: 100%; font-size: clamp(21px, 6vw, 26px); letter-spacing: .06em; }
+}

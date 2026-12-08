@@ -102,6 +102,8 @@ def fix_links(html, on_page):
 
 
 head_common = between('<link rel="icon"', '</script>\n</head>')[: -len('\n</head>')]
+# トップページ専用の「ページビュー」コンバージョン計測は、個別ページには入れない（計測の数え方を変えないため）
+head_common = re.sub(r'<!-- Event snippet for ページビュー conversion page -->\s*<script>.*?</script>\n', '', head_common, flags=re.S)
 header = between("<header>", "</header>")
 footer = between("<footer>", "</footer>")
 mobile = between('<div class="mobile-actions"', "</div>")

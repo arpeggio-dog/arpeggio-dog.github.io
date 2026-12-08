@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="stylesheet" href="/styles/main.css?v=20261113-finish">
+<link rel="stylesheet" href="/styles/main.css?v=20261208-review">
 <script>
   /* 動きの演出を使える環境なら最初の描画前に印をつける（「視差効果を減らす」設定の方には動きを付けない） */
   if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('motion');
@@ -46,6 +46,7 @@
     <nav id="gnav" aria-label="メニュー">
       <ul>
         <li><a href="/#concept">私たちについて</a></li>
+        <li class="nav-extra"><a href="/#owner">店長紹介</a></li>
         <li><a href="/cafe/">カフェ</a></li>
         <li><a href="#shop" aria-current="page">藍染ウェア</a></li>
         <li><a href="/photo/">フォトスペース</a></li>
@@ -78,17 +79,16 @@
           <div class="body">
             <p class="label">ARPEGGIO indigo</p>
             <h2>徳島の藍で染めた、<br>愛犬のための一着。</h2>
-            <p class="txt">徳島の伝統工芸「阿波藍」を、愛犬のための一着に。同じ上板町の藍染工房「Watanabe's」と共同で仕立てる、ドッグウェアブランド「ARPEGGIO indigo」です。職人が一枚ずつ手で染めるため、同じ模様は二度と生まれません。</p>
+            <p class="txt">徳島の伝統工芸「阿波藍」を、愛犬のための一着に。同じ上板町の藍染工房「Watanabe's」と共同で仕立てる、ドッグウェアブランド「<span class="nb">ARPEGGIO indigo</span>」です。職人が一枚ずつ手で染めるため、同じ模様は二度と生まれません。</p>
             <ul class="feat">
               <li><b>天然の藍</b><span>化学染料ではなく、天然の藍で職人が手染めしています。</span></li>
-              <li><b>においにくい</b><span>藍の性質により、においがこもりにくいと言われています。</span></li>
-              <li><b>虫よけ</b><span>古くから虫よけとしても使われてきた藍。お散歩の季節にも。</span></li>
+              <li><b>においにくい</b><span>古くから、においがこもりにくいと言い伝えられてきました。</span></li>
+              <li><b>虫よけ</b><span>昔から虫よけに使われてきたという言い伝えがあります。</span></li>
             </ul>
             <dl class="price-list">
               <div><dt>ドッグシャツ</dt><dd>¥8,800<span class="from">〜</span></dd></div>
-              <div><dt>ドッグパーカー</dt><dd>¥12,000<span class="from">〜</span></dd></div>
             </dl>
-            <p class="note">サイズはXS／S／SM／M／Lの5種類。藍の濃さと柄（叢雲柄）をお選びいただけます。店頭でオーダーを承り、約1〜2週間でお仕立てします。価格はサイズ・デザイン・仕様により変わります。<br>オーナー様向けのTシャツ・シャツ・帽子などの小物も、ご予算に応じてお仕立てします。</p>
+            <p class="note">サイズはXS／S／SM／M／Lの5種類。藍の濃さと柄（叢雲柄）をお選びいただけます。店頭でオーダーを承り、約1〜2週間でお仕立てします。価格はサイズ・デザイン・仕様により変わります。<br>わんちゃんとおそろいで着られる人用Tシャツも、受注でのご用意に向けて準備を進めています。</p>
             <p><a class="btn" style="color:inherit;border-color:currentColor" href="/arpeggio-indigo/" target="_blank" rel="noopener">ARPEGGIO INDIGO 公式サイトを見る <span aria-hidden="true">↗</span></a></p>
             <div class="store-cta"><p>ARPEGGIO indigoの藍染ドッグウェアは、オンラインショップでもご購入いただけます。販売中のサイズや仕様は商品ページでご確認ください。</p><a class="btn btn-store" href="https://arpeggio.official.ec/items/148055151">藍染ドッグウェアを購入する <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -104,7 +104,7 @@
           </div>
         </div>
 
-        <div class="craft-caption"><p class="label">Made by hand. Made for you.</p><p>手で染める。一着ずつ、表情が生まれる。</p></div>
+        <div class="craft-caption"><p class="label">Made by hand. Made for you.</p><p>手で染める。<br class="sp-br">一着ずつ、表情が生まれる。</p></div>
         <div class="ai-gallery">
           <img decoding="async" loading="lazy" class="g-wide" src="/images/dye-hands.jpg" alt="天然の藍で生地を染める職人の手元" width="2000" height="1124">
           <img decoding="async" loading="lazy" class="g-tall" src="/images/dye-craft.jpg" alt="藍に染まった生地を手で絞る職人の手元" width="900" height="1125">
@@ -120,7 +120,7 @@
         <div class="goods">
           <figure><img decoding="async" loading="lazy" class="photo sq" src="/images/goods-treats.jpg" alt="いちごのおやつ（Dog's Table +Plus）" width="598" height="598"><figcaption>無添加おやつ<small>素材にこだわった、わんちゃんのおやつ</small></figcaption></figure>
           <figure><img decoding="async" loading="lazy" class="photo sq" src="/images/goods-care.jpg" alt="犬猫専用の音波歯ブラシ BOOOOM" width="598" height="598"><figcaption>ケア用品<small>毎日のお手入れに使いたいアイテム</small></figcaption></figure>
-          <figure><img decoding="async" loading="lazy" class="photo sq" src="/images/goods-acc.jpg" alt="リボンのアクセサリー" width="800" height="800"><figcaption>洋服・雑貨<small>店長が「これいいな」と思えたものだけを</small></figcaption></figure>
+          <figure><img decoding="async" loading="lazy" class="photo sq" src="/images/goods-acc.jpg" alt="リボンのアクセサリー" width="800" height="800"><figcaption>洋服・雑貨<small>店長が「これいいな」と思えたものだけを置いています</small></figcaption></figure>
         </div>
 
         <details class="brands"><summary><span>取り扱いブランドを見る</span><span class="summary-symbol" aria-hidden="true"></span></summary><div class="brands-content">
@@ -132,7 +132,7 @@
                 <li><b>accu milia</b><span>アキュミリア。華やかなデザインのドッグウェア</span></li>
                 <li><b>きゃんナナ</b><span>季節ごとに受注会を開催</span></li>
                 <li><b>Sweet Candy</b><span>インポートのドッグウェアとグッズ</span></li>
-                <li><b>Betty Smith</b><span>ベティスミス。岡山・児島のデニムブランド。愛犬と飼い主さまがお揃いで着られるウェアや、愛犬用のデニム製品を置いています</span></li>
+                <li><b>Betty Smith</b><span>ベティスミス。岡山・児島のデニムブランド。愛犬とおそろいで着られるウェアや、愛犬用のデニム製品を置いています</span></li>
                 <li><b>Rui and Aguri</b><span>小型犬用のハードキャリーケース</span></li>
                 <li><b>Luna Blue</b><span>ハワイ発のドッグウェア</span></li>
                 <li><b>WATANABE'S</b><span>上板町の藍染工房。ARPEGGIO indigoを共同制作</span></li>
@@ -169,7 +169,7 @@
         <div class="access-details">
           <dl class="info">
             <dt>名称</dt><dd>ARPEGGIO（アルペジオ）</dd>
-            <dt>所在地</dt><dd>〒771-1343<br>徳島県板野郡上板町椎本字椎ノ宮231-1</dd>
+            <dt>所在地</dt><dd>〒771-1343<br>徳島県板野郡上板町椎本字<span class="nb">椎ノ宮231-1</span></dd>
             <dt>電話番号</dt><dd><a class="tel" href="tel:0886613377">088-661-3377</a></dd>
             <dt>営業時間</dt><dd>11:00〜17:00</dd>
             <dt>定休日</dt><dd>火曜日・水曜日・木曜日<br><span class="sub-note">臨時休業・営業日の変更は<a href="https://www.instagram.com/arpeggio_dog" target="_blank" rel="noopener">Instagram</a>の営業カレンダーでお知らせしています。</span></dd>
