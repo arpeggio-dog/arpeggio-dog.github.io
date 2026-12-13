@@ -34,7 +34,9 @@ PAGES = [
         "nav": "動物病院", "h1": "併設の動物病院",
         "title": "動物病院（毎週日曜診療）｜ARPEGGIO（アルペジオ）徳島・上板町",
         "desc": "ドッグカフェ ARPEGGIOの店内に併設の動物病院。毎週日曜10:00〜17:00、健康診断・ワクチン接種など。ご予約はお電話（088-661-3377）またはInstagramのDMで。",
-        "lead": "毎週日曜 10:00〜17:00。健康診断・ワクチン接種などに対応しています。",
+        "lead": "アルペジオの店内には、動物病院「ARPEGGIO ANIMAL CARE CLINIC」を併設しています。診療は毎週日曜日の10:00〜17:00で、健康診断やワクチン接種など、簡単な診察に対応しています。大がかりな診療が必要な場合は、専門の獣医師をご案内します。ご予約は不要で、当日、来た順に受け付けていますので、カフェやお買い物のついでに、愛犬の健康のことも気軽にご相談ください。なお、動物病院の診療時間はカフェの営業時間（11:00〜17:00）とは異なります。",
+        # 個別ページでは、上の案内文と重なるセクション冒頭の一文を外す（トップページはそのまま）
+        "remove": ['<p class="center-lead">アルペジオの店内には動物病院を併設しています。カフェやお買い物のついでに、愛犬の健康のことも気軽にご相談ください。</p>'],
         "image": "oxygen.jpg",
     },
     {
@@ -67,6 +69,7 @@ PAGES = [
         "title": "アクセス・営業時間｜ARPEGGIO（アルペジオ）徳島・上板町のドッグカフェ",
         "desc": "ARPEGGIO（アルペジオ）徳島県板野郡上板町椎本字椎ノ宮231-1。県道34号沿い、イオンタウン上板のすぐ北。営業11:00〜17:00、火・水・木定休、駐車場約10台。",
         "lead": "11:00〜17:00（火・水・木 定休）。イオンタウン上板のすぐ北です。",
+        "intro": "ARPEGGIO（アルペジオ）は、徳島県板野郡上板町椎本字椎ノ宮231-1にあるカフェ＆ショップです。県道34号（石井引田線）沿い、イオンタウン上板のすぐ北にあります。営業時間は11:00〜17:00、定休日は火曜日・水曜日・木曜日です。駐車場は約10台分をご用意しています。店内はすべて愛犬と同伴でき、わんちゃん連れでない方もご利用いただけます。お問い合わせはお電話（088-661-3377）へどうぞ。臨時休業や営業日の変更は、公式Instagramの営業カレンダーでお知らせしています。",
         "image": "map.jpg",
     },
 ]
@@ -115,6 +118,11 @@ for p in PAGES:
     nav = nav.replace('aria-label="ページ内メニュー"', 'aria-label="メニュー"')
     nav = nav.replace('href="#%s"' % p["anchor"], 'href="#%s" aria-current="page"' % p["anchor"], 1)
     body = "\n\n".join(fix_links(section(s), on_page) for s in p["sections"])
+    for frag in p.get("remove", []):
+        if frag not in body:
+            raise SystemExit("remove target not found: " + p["slug"])
+        body = body.replace(frag, "", 1)
+    intro = ('\n      <p class="lead">%s</p>' % p["intro"]) if p.get("intro") else ""
     breadcrumb_ld = (
         '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
         '{"@type":"ListItem","position":1,"name":"ARPEGGIO","item":"%s/"},'
@@ -149,7 +157,7 @@ for p in PAGES:
       <div class="breadcrumb" role="navigation" aria-label="現在地"><ol><li><a href="/">ARPEGGIO</a></li><li aria-current="page">{p["nav"]}</li></ol></div>
       <p class="label">ARPEGGIO — Kamiita, Tokushima</p>
       <h1>{p["h1"]}</h1>
-      <p class="lead">{p["lead"]}</p>
+      <p class="lead">{p["lead"]}</p>{intro}
     </div>
   </div>
 
