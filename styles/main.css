@@ -770,3 +770,6 @@ header.is-dark:has(nav.open) :focus-visible { outline-color: currentColor; } /* 
 .policy .policy-date { margin-top: 3em; font-size: 13.5px; }
 .cf-note { color: var(--ink-2); font-size: 12.5px; line-height: 1.9; }
 .cf-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 2026-12-15 SEO：h1に地域・業態を含める（見た目は従来の小見出しのまま） ---------- */
+.hero h1 .hero-category { display: block; margin-top: 18px; font-family: var(--f-body); line-height: 1.9; text-indent: 0; }
