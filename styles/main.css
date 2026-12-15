@@ -768,3 +768,5 @@ header.is-dark:has(nav.open) :focus-visible { outline-color: currentColor; } /* 
 .policy ul { padding-left: 1.4em; list-style: disc; }
 .policy a { text-decoration: underline; text-underline-offset: 3px; }
 .policy .policy-date { margin-top: 3em; font-size: 13.5px; }
+.cf-note { color: var(--ink-2); font-size: 12.5px; line-height: 1.9; }
+.cf-note a { text-decoration: underline; text-underline-offset: 3px; }
