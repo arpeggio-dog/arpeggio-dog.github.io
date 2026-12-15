@@ -61,6 +61,7 @@ PAGES = [
         "title": "愛犬とのご来店ルール｜ARPEGGIO（アルペジオ）徳島・上板町のドッグカフェ",
         "desc": "ARPEGGIOへ愛犬とご来店いただく際のお願い。ワクチン接種証明のご提示、おむつ（マナーパンツ・マナーベルト）の着用、小型の室内犬に限らせていただいております。",
         "lead": "初めての方は、ご来店前にご確認ください。",
+        "csp": True,  # 読み込み先の制限を試しに入れているページ
         "image": "interior-cafe.webp",
     },
     {
@@ -74,6 +75,18 @@ PAGES = [
     },
 ]
 PAGE_BY_ANCHOR = {p["anchor"]: p for p in PAGES}
+
+# 読み込み先の制限（Content-Security-Policy）。GitHub Pagesではヘッダーを変えられないため meta で指定する。
+# まず "csp": True を付けたページだけに入れて様子を見る（Google広告のタグ・Googleフォント・Googleフォームへの送信を許可）。
+CSP = ("default-src 'self'; "
+       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://www.google.com; "
+       "connect-src 'self' https://docs.google.com https://*.google.com https://www.google.co.jp https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com; "
+       "img-src 'self' data: https://*.google.com https://www.google.co.jp https://*.doubleclick.net https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com; "
+       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       "font-src 'self' https://fonts.gstatic.com; "
+       "frame-src https://www.googletagmanager.com https://*.doubleclick.net; "
+       "media-src 'self'; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+CSP_META = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
 
 
 def section(sid):
@@ -106,7 +119,7 @@ def fix_links(html, on_page):
 
 head_common = between('<link rel="icon"', '</script>\n</head>')[: -len('\n</head>')]
 # トップページ専用の「ページビュー」コンバージョン計測は、個別ページには入れない（計測の数え方を変えないため）
-head_common = re.sub(r'<!-- Event snippet for ページビュー conversion page -->\s*<script>.*?</script>\n', '', head_common, flags=re.S)
+head_common = re.sub(r'\n?<!-- Event snippet for ページビュー conversion page -->\s*<script>.*?</script>\n?', '\n', head_common, flags=re.S).rstrip('\n')
 header = between("<header>", "</header>")
 footer = between("<footer>", "</footer>")
 mobile = between('<div class="mobile-actions"', "</div>")
@@ -133,7 +146,7 @@ for p in PAGES:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{p["title"]}</title>
+{CSP_META if p.get("csp") else ""}<title>{p["title"]}</title>
 <meta name="description" content="{p["desc"]}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ARPEGGIO">

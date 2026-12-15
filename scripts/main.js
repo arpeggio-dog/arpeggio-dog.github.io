@@ -81,7 +81,7 @@
   if ('ResizeObserver' in window && header) new ResizeObserver(measureHeader).observe(header);
 
   var scrollQueued = false;
-  var darkZones = Array.from(document.querySelectorAll('.anniversary-promo, .hero, .visit-strip, .shop-movie, .indigo-block, .raiki-entry, footer'));
+  var darkZones = Array.from(document.querySelectorAll('.hero, .visit-strip, .shop-movie, .indigo-block, .raiki-entry, footer'));
   function updateScrollState() {
     scrollQueued = false;
     if (!header) return;
@@ -426,7 +426,7 @@
        ・ヘッダーの下に、読み進めた分だけ伸びる細い金の線
        ・PCの広い画面では、左端に「いま何章目か」を小さく表示 */
     document.querySelectorAll('main h2').forEach(function (heading) {
-      if (heading.closest('.hero, .anniversary-promo, .brands, .raiki-entry')) return;
+      if (heading.closest('.hero, .brands, .raiki-entry')) return;
       var lines = [[]];
       Array.from(heading.childNodes).forEach(function (node) {
         if (node.nodeName === 'BR') lines.push([]);
