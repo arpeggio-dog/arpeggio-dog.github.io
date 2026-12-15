@@ -236,10 +236,96 @@ thanks_html = f"""<!doctype html>
 (ROOT / "thanks" / "index.html").write_text(thanks_html, encoding="utf-8")
 print("wrote thanks/index.html")
 
+# プライバシーポリシー（/privacy/）
+# 文面は 2026-12-15 に店長が確認したもの。変えるときは店長の確認を取ってから。
+PRIVACY_BODY = """  <section class="policy-section">
+    <div class="wrap policy">
+      <p>HR株式会社（以下「当社」）が運営するカフェ＆ショップ「ARPEGGIO（アルペジオ）」および本ウェブサイト（以下「本サイト」）では、お客様の個人情報を次のとおり取り扱います。</p>
+
+      <h2>1. 取得する情報</h2>
+      <p>本サイトのお問い合わせフォームから、お名前、媒体・会社名、メールアドレス、電話番号、ご用件、お問い合わせ内容をお預かりします。</p>
+
+      <h2>2. 利用目的</h2>
+      <p>お預かりした情報は、次の目的にのみ使用します。</p>
+      <ul>
+        <li>お問い合わせへのご返信</li>
+        <li>取材・出演・コラボレーションなどのご相談の日程や内容の調整</li>
+      </ul>
+
+      <h2>3. 第三者への提供</h2>
+      <p>法令にもとづく場合を除き、ご本人の同意なく第三者に提供することはありません。</p>
+
+      <h2>4. 管理の方法</h2>
+      <p>お問い合わせの内容は、Googleのサービス（Googleフォーム）を使って受け付け、関係者だけが見られる状態で管理します。</p>
+
+      <h2>5. アクセス解析と広告について</h2>
+      <p>本サイトでは、広告の効果を測るためにGoogle広告のタグ（Cookieなどの技術）を使用しています。これにより、本サイトの閲覧状況や広告をご覧になったかどうかなどの情報が、個人を特定しない形でGoogleに送られることがあります。Cookieはお使いのブラウザーの設定で無効にできます。Googleによる情報の取り扱いは、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googleのプライバシーポリシー</a>をご覧ください。</p>
+
+      <h2>6. オンラインショップについて</h2>
+      <p>オンラインショップ（BASE）でのご注文に関する個人情報の取り扱いは、<a href="https://arpeggio.official.ec/privacy" target="_blank" rel="noopener noreferrer">ショップ内のプライバシーポリシー</a>をご覧ください。</p>
+
+      <h2>7. 開示・訂正・削除のご請求とお問い合わせ</h2>
+      <p>ご自身の情報の確認・訂正・削除をご希望の場合や、本ポリシーについてのお問い合わせは、下記までご連絡ください。</p>
+      <p>ARPEGGIO（アルペジオ）<br>〒771-1343 徳島県板野郡上板町椎本字椎ノ宮231-1<br>電話 <a href="tel:0886613377">088-661-3377</a></p>
+
+      <h2>8. 改定</h2>
+      <p>本ポリシーの内容は、必要に応じて変更することがあります。変更後の内容は本ページに掲載した時点から適用します。</p>
+
+      <p class="policy-date">制定日：2026年12月15日</p>
+    </div>
+  </section>"""
+PRIVACY_URL = SITE + "/privacy/"
+PRIVACY_DESC = "ARPEGGIO（アルペジオ）のプライバシーポリシー。お問い合わせフォームでお預かりする個人情報の利用目的、第三者への提供、Google広告のタグの使用などについて。"
+privacy_ld = ('{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
+              '{"@type":"ListItem","position":1,"name":"ARPEGGIO","item":"%s/"},'
+              '{"@type":"ListItem","position":2,"name":"プライバシーポリシー","item":"%s"}]}' % (SITE, PRIVACY_URL))
+privacy_html = f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プライバシーポリシー｜ARPEGGIO（アルペジオ）</title>
+<meta name="description" content="{PRIVACY_DESC}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ARPEGGIO">
+<meta property="og:title" content="プライバシーポリシー｜ARPEGGIO（アルペジオ）">
+<meta property="og:description" content="{PRIVACY_DESC}">
+<meta property="og:url" content="{PRIVACY_URL}">
+<link rel="canonical" href="{PRIVACY_URL}">
+<meta property="og:locale" content="ja_JP">
+<script type="application/ld+json">{privacy_ld}</script>
+{fix_links(head_common, set())}
+</head>
+<body class="subpage">
+<a class="skip-link" href="#main-content">本文へ移動</a>
+{fix_links(header, set()).replace('aria-label="ページ内メニュー"', 'aria-label="メニュー"')}
+<main id="top">
+  <div class="page-intro" id="main-content" tabindex="-1">
+    <div class="wrap">
+      <div class="breadcrumb" role="navigation" aria-label="現在地"><ol><li><a href="/">ARPEGGIO</a></li><li aria-current="page">プライバシーポリシー</li></ol></div>
+      <p class="label">Privacy policy</p>
+      <h1>プライバシーポリシー</h1>
+    </div>
+  </div>
+
+{PRIVACY_BODY}
+
+  <div class="page-back"><div class="wrap"><a class="text-link" href="/">ARPEGGIOのトップページへ <span aria-hidden="true">↗</span></a></div></div>
+</main>
+{fix_links(footer, set())}
+{fix_links(mobile, set())}
+<script src="/scripts/main.js?v=20261113-finish" defer></script>
+</body>
+</html>
+"""
+(ROOT / "privacy").mkdir(exist_ok=True)
+(ROOT / "privacy" / "index.html").write_text(privacy_html, encoding="utf-8")
+print("wrote privacy/index.html")
+
 # sitemap
 urls =[SITE + "/"] + ["%s/%s/" % (SITE, p["slug"]) for p in PAGES]
 # 手作業で制作する人物紹介・リンクページもサイトマップに残す。
-for manual_slug in ("raiki", "links", "arpeggio-indigo", "arpeggio-indigo/en"):
+for manual_slug in ("privacy", "raiki", "links", "arpeggio-indigo", "arpeggio-indigo/en"):
     if (ROOT / manual_slug / "index.html").exists():
         urls.append(SITE + "/" + manual_slug + "/")
 # ARPEGGIO indigo（独立したブランドサイト）の個別ページ
